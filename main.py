@@ -1,16 +1,35 @@
-# This is a sample Python script.
+class EvenStream:
+    def __init__(self):
+        self.current = 0
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+    def get_next(self):
+        to_return = self.current
+        self.current += 2
+        return to_return
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+class OddStream:
+    def __init__(self):
+        self.current = 1
+
+    def get_next(self):
+        to_return = self.current
+        self.current += 2
+        return to_return
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+def print_from_stream(n, stream=EvenStream()):
+    for _ in range(n):
+        print(stream.get_next())
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+
+queries = int(input())
+
+for _ in range(queries):
+    stream_name, n = input().split()
+    n = int(n)
+
+    if stream_name == "even":
+        print_from_stream(n)
+    else:
+        print_from_stream(n, OddStream())
